@@ -315,7 +315,7 @@ img { display: block; max-width: 100%; }
 .venue {
   position: relative;
   background:
-    url("img/texture-blue.jpg?v=2") center / cover no-repeat,
+    url("img/texture-blue.jpg?v=3") center / cover no-repeat,
     var(--blue-paper);
   padding: clamp(3.4rem, 8vw, 6.5rem) 1.2rem;
   overflow: hidden;
