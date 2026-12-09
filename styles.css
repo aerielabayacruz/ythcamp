@@ -1,11 +1,10 @@
 /* ============================================================
    YTH CAMP — static site
-   Rebuilt from the Canva design "YTH CAMP WEBSITE - LAYOUT"
+   Faithful rebuild of the Canva design "YTH CAMP WEBSITE - LAYOUT" (page 1)
    ============================================================ */
 
 :root {
   --cream: #f2ecce;
-  --cream-soft: #ede6c8;
   --yellow: #f5f383;
   --yellow-band: #f7f68d;
   --blue: #85a2cc;
@@ -18,7 +17,6 @@
   --font-serif: "Fraunces", "Georgia", serif;
   --font-script: "Knewave", cursive;
   --font-sans: "Quicksand", "Trebuchet MS", sans-serif;
-  --font-body: "Lora", Georgia, serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,11 +34,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- shared bits ---------- */
 
-.blk {
-  display: inline-block;
-  padding: 0.08em 0.35em 0.16em;
-  line-height: 1.05;
-}
+.blk { display: inline-block; padding: 0.06em 0.38em 0.14em; line-height: 1.08; }
 .blk-yellow { background: var(--brown-dark); color: var(--yellow); }
 .blk-blue   { background: var(--brown-dark); color: var(--blue); }
 .blk-dark   { background: var(--brown-dark); color: var(--yellow); }
@@ -58,54 +52,43 @@ img { display: block; max-width: 100%; }
 .tilt-r.reveal.visible { transform: rotate(1.6deg); }
 
 /* ============================================================
-   NAV
-   ============================================================ */
-
-.topbar {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 1.1rem;
-  background: rgba(43, 38, 30, 0.92);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-}
-.brand img { height: 34px; width: auto; }
-.links { display: flex; gap: 1.4rem; }
-.links a {
-  color: var(--cream);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.links a:hover { color: var(--yellow); }
-
-/* ============================================================
-   HERO
+   HERO — green paper frame, camo panel, collage
    ============================================================ */
 
 .hero {
-  padding: 4.6rem 0.9rem 1rem;
+  padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1rem, 2.4vw, 2.2rem);
   background:
     url("img/texture-green.jpg?v=2") center / cover no-repeat,
     #96a97c;
 }
 .hero-inner {
   position: relative;
-  max-width: 1060px;
+  max-width: 1240px;
   margin: 0 auto;
-  aspect-ratio: 1.28 / 1;
+  aspect-ratio: 1.42 / 1;
   background:
     url("img/texture-camo.jpg?v=2") center / cover no-repeat,
     #57503f;
-  border: 10px solid rgba(110, 122, 76, 0.55);
-  outline: 3px solid rgba(242, 236, 206, 0.25);
+  border: 6px solid rgba(110, 122, 76, 0.5);
   overflow: hidden;
+}
+
+/* cream blocks exactly as laid out in the design */
+.hero-block { position: absolute; }
+.block-outline {
+  right: 22%; top: 21%;
+  width: 27%; height: 19%;
+  border: 2px solid rgba(233, 226, 195, 0.55);
+}
+.block-left {
+  left: 11.5%; top: 44%;
+  width: 26%; height: 18.5%;
+  background: var(--cream);
+}
+.block-right {
+  right: 5%; bottom: 8%;
+  width: 27.5%; height: 26%;
+  background: var(--cream);
 }
 
 .hero-photo {
@@ -114,10 +97,10 @@ img { display: block; max-width: 100%; }
   border: 5px solid var(--olive);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
-.ph-bw     { width: 30%; right: 6%;  top: 7%;    transform: rotate(2deg); }
-.ph-hands  { width: 26%; left: 4%;   top: 34%;   transform: rotate(-2.4deg); }
-.ph-pinata { width: 27%; right: 5%;  bottom: 6%; transform: rotate(-2deg); }
-.ph-prayer { width: 28%; left: 7%;   bottom: 5%; transform: rotate(1.8deg); }
+.ph-bw     { width: 31%; right: 4.5%; top: 4%;    transform: rotate(1.2deg); }
+.ph-hands  { width: 26%; left: 4%;    top: 33%;   transform: rotate(-1.8deg); }
+.ph-pinata { width: 26%; right: 4%;   bottom: 5%; transform: rotate(-1.6deg); }
+.ph-prayer { width: 28%; left: 6%;    bottom: 4%; transform: rotate(1.6deg); }
 
 .hero-title {
   position: absolute;
@@ -129,54 +112,59 @@ img { display: block; max-width: 100%; }
   line-height: 1;
 }
 .line-more {
-  position: absolute; left: 7%; top: 8%;
-  font-size: clamp(1.6rem, 5.4vw, 4.4rem);
+  position: absolute; left: 10.5%; top: 25%;
+  font-size: clamp(1.8rem, 6vw, 5.2rem);
   letter-spacing: 0.02em;
 }
 .line-yth {
-  position: absolute; left: 50%; top: 24%;
-  transform: translateX(-58%) rotate(-6deg);
+  position: absolute; left: 50%; top: 22%;
+  transform: translateX(-54%) rotate(-4deg);
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(4rem, 15vw, 12.5rem);
-  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+  font-size: clamp(4.4rem, 17vw, 14.5rem);
+  text-shadow:
+    -3px -3px 0 var(--brown-dark),
+    3px -3px 0 var(--brown-dark),
+    -3px 3px 0 var(--brown-dark),
+    3px 3px 0 var(--brown-dark),
+    0 8px 0 rgba(0, 0, 0, 0.28);
 }
 .line-than {
-  position: absolute; right: 7%; top: 42%;
-  font-size: clamp(1.6rem, 5.4vw, 4.4rem);
+  position: absolute; right: 5%; top: 49%;
+  font-size: clamp(1.8rem, 6vw, 5.2rem);
 }
 .line-just {
-  position: absolute; left: 8%; bottom: 34%;
-  font-size: clamp(1.2rem, 3.6vw, 2.9rem);
+  position: absolute; left: 9%; bottom: 26%;
+  font-size: clamp(1.5rem, 4.6vw, 4rem);
 }
 .line-camp {
-  position: absolute; left: 50%; bottom: 2%;
-  transform: translateX(-50%);
-  font-size: clamp(3.4rem, 12.5vw, 10.5rem);
+  position: absolute; left: 50%; bottom: 3.5%;
+  transform: translateX(-46%);
+  font-size: clamp(3.8rem, 13vw, 11.5rem);
   letter-spacing: 0.01em;
 }
 
 /* ============================================================
-   MARQUEE
+   MARQUEE — yellow strip, dark logos
    ============================================================ */
 
 .marquee {
   background: var(--yellow-band);
   border-block: 4px solid rgba(62, 56, 47, 0.18);
   overflow: hidden;
-  padding: 0.55rem 0;
+  padding: 0.6rem 0;
 }
 .marquee-track {
   display: flex;
   align-items: center;
-  gap: 3.2rem;
+  gap: 3.4rem;
   width: max-content;
   animation: scroll-x 22s linear infinite;
 }
 .marquee-track img {
   height: 58px;
   width: auto;
-  filter: invert(0.88) sepia(0.35) saturate(1.4) hue-rotate(15deg);
+  filter: invert(0.86) sepia(0.32) saturate(1.5) hue-rotate(12deg);
 }
 @keyframes scroll-x {
   from { transform: translateX(0); }
@@ -197,7 +185,7 @@ img { display: block; max-width: 100%; }
   max-width: 1000px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
+  grid-template-columns: 1.15fr 0.95fr;
   gap: clamp(1.6rem, 4vw, 3.4rem);
   align-items: center;
 }
@@ -206,6 +194,7 @@ img { display: block; max-width: 100%; }
   font-weight: 600;
   line-height: 1.32;
   color: var(--cream);
+  text-align: justify;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
 }
 .about-photo {
@@ -222,18 +211,18 @@ img { display: block; max-width: 100%; }
   position: relative;
   padding: clamp(4.5rem, 11vw, 9.5rem) 1.4rem;
   background:
-    linear-gradient(rgba(30, 26, 20, 0.45), rgba(30, 26, 20, 0.45)),
+    linear-gradient(rgba(30, 26, 20, 0.42), rgba(30, 26, 20, 0.42)),
     url("img/gallery-faith.jpg") center 30% / cover no-repeat,
     #3e382f;
 }
 .beginning-copy {
-  max-width: 880px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(1.9rem, 4.6vw, 3.9rem);
-  line-height: 1.12;
+  font-size: clamp(1.9rem, 4.7vw, 4rem);
+  line-height: 1.14;
   color: var(--cream);
   text-transform: uppercase;
   text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
@@ -253,20 +242,22 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   font-family: var(--font-serif);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(1.9rem, 5.6vw, 4.3rem);
+  font-size: clamp(1.9rem, 5.4vw, 4.4rem);
   text-align: center;
   margin-bottom: clamp(2rem, 5vw, 3.4rem);
 }
-.watch-title .blk { line-height: 1.1; }
+.watch-title .b-right { align-self: flex-end; margin-right: clamp(-2rem, -1vw, 0rem); }
+.watch-title .b-left  { align-self: flex-start; margin-left: clamp(-1rem, 0vw, 1rem); }
+.watch-title .b-mid   { align-self: center; }
 
 .video-card {
   position: relative;
   display: block;
-  max-width: 860px;
+  max-width: 1060px;
   margin: 0 auto;
   border: 8px solid var(--brown-dark);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
@@ -276,10 +267,10 @@ img { display: block; max-width: 100%; }
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  filter: brightness(0.75);
+  filter: brightness(0.78);
   transition: filter 0.3s ease, transform 0.4s ease;
 }
-.video-card:hover img { filter: brightness(0.9); transform: scale(1.02); }
+.video-card:hover img { filter: brightness(0.92); transform: scale(1.02); }
 .play {
   position: absolute;
   left: 50%; top: 50%;
@@ -296,16 +287,6 @@ img { display: block; max-width: 100%; }
   border-left: 22px solid #fff;
   border-right-width: 0;
   translate: 3px 0;
-}
-.video-note {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 0.7rem 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-  color: var(--cream);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: center;
 }
 
 /* ============================================================
@@ -330,17 +311,17 @@ img { display: block; max-width: 100%; }
   user-select: none;
 }
 .ghost span {
-  font-family: var(--font-script);
+  font-family: var(--font-serif);
+  font-weight: 900;
   font-size: clamp(5rem, 13vw, 11rem);
   line-height: 1.15;
-  color: rgba(62, 74, 99, 0.16);
+  color: rgba(62, 74, 99, 0.18);
   white-space: nowrap;
 }
-.ghost span:last-child { direction: rtl; }
 
 .venue-grid {
   position: relative;
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -473,7 +454,7 @@ img { display: block; max-width: 100%; }
 
 /* gallery */
 .gallery {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: clamp(3rem, 7vw, 5.5rem) auto 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -606,9 +587,21 @@ img { display: block; max-width: 100%; }
   margin: clamp(2.6rem, 6vw, 4.4rem) 0 clamp(1.6rem, 4vw, 2.6rem);
 }
 .real-stories { text-align: left; }
-.real-exp    { text-align: right; }
-.real-exp .dot { color: var(--brown-ink); }
-.lasting     { text-align: center; }
+
+/* REAL .EXPERIENCES — two-line arrangement as in the design */
+.real-exp .re-line1 {
+  display: block;
+  text-align: right;
+  margin-right: 8%;
+  font-size: 0.62em;
+  margin-bottom: 0.06em;
+}
+.real-exp .re-line2 {
+  display: block;
+  text-align: left;
+}
+
+.lasting { text-align: center; }
 
 .story {
   max-width: 1000px;
@@ -641,6 +634,17 @@ img { display: block; max-width: 100%; }
 }
 .story.flip .story-name { right: auto; left: -1.2rem; transform: rotate(5deg); }
 
+.story-arrow {
+  position: absolute;
+  left: 34%;
+  bottom: -6%;
+  width: clamp(28px, 5vw, 52px);
+  height: auto;
+  transform: rotate(12deg);
+  opacity: 0.95;
+}
+.story.flip .story-arrow { left: auto; right: 34%; transform: rotate(-12deg) scaleX(-1); }
+
 .story blockquote {
   color: var(--brown-ink);
   font-family: var(--font-sans);
@@ -651,59 +655,39 @@ img { display: block; max-width: 100%; }
 }
 
 /* ============================================================
-   FOOTER
+   FOOTER BAR — as in the design
    ============================================================ */
 
-.footer {
-  background:
-    url("img/texture-camo.jpg?v=2") center / cover no-repeat,
-    #57503f;
-  border-top: 8px solid var(--olive-dark);
-  text-align: center;
-  padding: clamp(2.6rem, 6vw, 4rem) 1.2rem;
-}
-.foot-logo {
-  height: 74px;
-  margin: 0 auto 1rem;
-  filter: invert(0.88) sepia(0.3) saturate(1.2) hue-rotate(15deg);
-}
-.foot-line {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 1.25rem;
-  color: var(--cream);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.foot-social { margin-top: 0.7rem; }
-.foot-social a {
-  color: var(--yellow);
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.95rem;
-}
-.foot-social a:hover { text-decoration: underline; }
-.foot-copy {
-  margin-top: 1.2rem;
-  color: rgba(242, 236, 206, 0.75);
-  font-size: 0.82rem;
+.footer-bar {
+  background: #1d1a14;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.85rem;
   font-weight: 600;
 }
+.foot-left { display: flex; gap: 1.6rem; }
+.footer-bar a { color: var(--cream); text-decoration: none; }
+.footer-bar a:hover { text-decoration: underline; }
+.foot-right { color: rgba(242, 236, 206, 0.85); }
+.heart { color: var(--yellow); }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 
 @media (max-width: 860px) {
-  .links { gap: 0.9rem; }
-  .links a { font-size: 0.7rem; letter-spacing: 0.1em; }
-
-  .hero { padding-top: 4rem; }
   .hero-inner { aspect-ratio: 0.92 / 1; }
+  .block-outline { right: 12%; top: 12%; }
   .ph-hands { top: 30%; }
 
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 480px; margin: 0 auto; }
+  .about-copy { text-align: left; }
+
+  .watch-title .b-right, .watch-title .b-left, .watch-title .b-mid { align-self: center; margin: 0; }
 
   .venue-grid { grid-template-columns: 1fr 1fr; }
   .venue-place { grid-column: 1 / -1; }
@@ -723,11 +707,12 @@ img { display: block; max-width: 100%; }
   .story blockquote { text-align: left; }
   .story-photo { max-width: 420px; margin: 0 auto; }
   .story-name { right: 0.4rem; bottom: -1.1rem; }
+  .story.flip .story-name { left: 0.4rem; }
+
+  .footer-bar { flex-direction: column; text-align: center; }
 }
 
 @media (max-width: 480px) {
-  .topbar { padding: 0.45rem 0.8rem; }
-  .links { gap: 0.65rem; }
   .hero-photo { border-width: 3px; }
   .marquee-track img { height: 44px; }
 }
